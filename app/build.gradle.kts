@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace = "com.myr o uter.app".replace(" ", "")
+    namespace = "com.myrouter.app"
     compileSdk = 35
 
     defaultConfig {
