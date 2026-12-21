@@ -1,1 +1,14 @@
 
+{
+  "name": "التحكم في الراوتر",
+  "short_name": "راوتري",
+  "description": "تطبيق إدارة إعدادات الراوتر",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101827",
+  "theme_color": "#0284c7",
+  "icons": []
+}
+
