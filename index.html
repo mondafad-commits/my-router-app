@@ -1,1 +1,37 @@
-
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#10243a">
+<title>راوتري - إدارة الراوتر</title>
+<style>
+:root{color-scheme:light;font-family:Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(155deg,#10243a,#174b69);min-height:100vh;color:#172536;display:flex;align-items:center;justify-content:center;padding:18px}
+main{width:100%;max-width:480px;background:#fff;border-radius:24px;padding:25px 20px;box-shadow:0 18px 55px #06182766}
+.logo{width:68px;height:68px;border-radius:20px;background:#e0f2fe;color:#0369a1;display:grid;place-items:center;font-size:34px;margin:0 auto 14px}
+h1{text-align:center;font-size:25px;margin:0 0 8px}
+.sub{text-align:center;color:#64748b;margin:0 0 23px;line-height:1.7}
+.status{background:#f1f5f9;border-radius:13px;padding:13px;margin:0 0 18px;font-size:14px;line-height:1.7}
+button{width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:bold;cursor:pointer;margin:6px 0}
+.primary{background:#0284c7;color:#fff}
+.secondary{background:#e8f2f8;color:#075985}
+.note{font-size:13px;color:#64748b;line-height:1.8;margin-top:17px}
+.address{direction:ltr;text-align:center;font-weight:bold;color:#075985}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">⌁</div>
+<h1>راوتري</h1>
+<p class="sub">إدارة إعدادات الراوتر من هاتفك مباشرة</p>
+<div class="status" id="status">جاهز للاتصال. تأكد من اتصال هاتفك بشبكة Wi‑Fi الخاصة بالراوتر.</div>
+<button class="primary" id="connect">فتح صفحة الراوتر</button>
+<button class="secondary" id="retry">إعادة تحميل الصفحة</button>
+<p class="address">192.168.1.1</p>
+<p class="note">إذا لم تفتح الصفحة، اتصل بشبكة الراوتر نفسها وأوقف بيانات الهاتف مؤقتاً. سجّل الدخول ببيانات الراوتر الموجودة على ملصق الجهاز أو التي غيّرتها سابقاً.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
