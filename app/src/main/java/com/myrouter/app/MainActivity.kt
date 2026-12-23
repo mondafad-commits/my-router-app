@@ -9,21 +9,20 @@ import android.widget.Toast
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
-    private val routerUrl = "http://192.168.1.1/"
+    private val homeUrl = "file:///android_asset/index.html"
 
     @Suppress("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.WHITE
-        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        window.statusBarColor = Color.rgb(16, 36, 58)
+        window.decorView.systemUiVisibility = 0
 
         try {
             webView = WebView(this)
-            webView.setBackgroundColor(Color.WHITE)
+            webView.setBackgroundColor(Color.rgb(16, 36, 58))
             webView.settings.apply {
                 javaScriptEnabled = true
                 domStorageEnabled = true
-                databaseEnabled = true
                 loadsImagesAutomatically = true
                 mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
                 useWideViewPort = true
@@ -32,42 +31,55 @@ class MainActivity : Activity() {
                 displayZoomControls = false
                 javaScriptCanOpenWindowsAutomatically = true
                 setSupportMultipleWindows(false)
+                allowFileAccess = true
             }
             webView.webViewClient = object : WebViewClient() {
+                override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                    val url = request.url.toString()
+                    return if (url.startsWith("http://192.168.1.1") || url.startsWith("https://192.168.1.1")) {
+                        false
+                    } else if (url.startsWith("file:///android_asset/")) {
+                        false
+                    } else {
+                        true
+                    }
+                }
+
                 override fun onReceivedError(
                     view: WebView,
                     request: WebResourceRequest,
                     error: WebResourceError
                 ) {
-                    if (request.isForMainFrame) showRouterHelp()
+                    if (request.isForMainFrame && !request.url.toString().startsWith("file:")) {
+                        showRouterHelp()
+                    }
                 }
             }
             webView.webChromeClient = WebChromeClient()
             setContentView(webView)
-
             if (savedInstanceState != null) {
-                webView.restoreState(savedInstanceState)
+                val restored = webView.restoreState(savedInstanceState)
+                if (restored == null) webView.loadUrl(homeUrl)
             } else {
-                webView.loadUrl(routerUrl)
+                webView.loadUrl(homeUrl)
             }
         } catch (e: Exception) {
-            Toast.makeText(this, "تعذر تشغيل صفحة الراوتر: ${e.message}", Toast.LENGTH_LONG).show()
-            showRouterHelp()
+            Toast.makeText(this, "تعذر تشغيل التطبيق: ${e.message}", Toast.LENGTH_LONG).show()
         }
     }
 
     private fun showRouterHelp() {
         if (!::webView.isInitialized) return
         val html = """
-            <html dir="rtl"><meta name="viewport" content="width=device-width, initial-scale=1">
-            <body style="font-family:sans-serif;text-align:center;padding:28px;background:#f5f7fb;color:#172033">
-            <h2>راوتري - Huawei B310</h2>
-            <p>التطبيق يعمل، لكن لم يتمكن من الوصول إلى صفحة الراوتر.</p>
-            <p>اتصل بشبكة Wi-Fi الخاصة بالراوتر، ثم اضغط إعادة المحاولة.</p>
-            <button style="font-size:18px;padding:12px 24px" onclick="location.href='http://192.168.1.1/'">إعادة المحاولة</button>
+            <html lang="ar" dir="rtl"><meta name="viewport" content="width=device-width, initial-scale=1">
+            <body style="font-family: sans-serif;text-align:center;padding:28px;background:#f1f5f9;color:#172536">
+            <h2>تعذر الوصول إلى الراوتر</h2>
+            <p>تأكد من اتصال الهاتف بشبكة Wi-Fi الخاصة بالراوتر.</p>
+            <p>جرّب إيقاف بيانات الهاتف ثم أعد المحاولة.</p>
+            <button style="font-size:18px;padding:12px 24px" onclick="location.href='file:///android_asset/index.html'">العودة إلى التطبيق</button>
             </body></html>
         """.trimIndent()
-        webView.loadDataWithBaseURL("http://192.168.1.1/", html, "text/html", "UTF-8", null)
+        webView.loadDataWithBaseURL("file:///android_asset/", html, "text/html", "UTF-8", null)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
