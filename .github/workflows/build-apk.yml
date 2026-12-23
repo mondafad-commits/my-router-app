@@ -4,7 +4,16 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - "**"
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -23,9 +32,36 @@ jobs:
           gradle-version: '8.9'
       - name: Build debug APK
         run: gradle assembleDebug
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - name: Prepare direct download page
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Rawtari.apk
+          cat > dist/index.html <<'EOF'
+          <!doctype html>
+          <html lang="ar" dir="rtl">
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>تنزيل راوتري</title>
+          <body style="font-family:Arial,sans-serif;text-align:center;padding:35px;background:#f4f6fa;color:#172033">
+            <h2>تطبيق راوتري</h2>
+            <p>اضغط الزر لتنزيل ملف APK مباشرة.</p>
+            <a href="./Rawtari.apk" download style="display:inline-block;padding:16px 26px;background:#146c43;color:white;border-radius:12px;text-decoration:none;font-weight:bold">تنزيل التطبيق APK</a>
+            <p style="margin-top:24px;font-size:14px">إذا لم يبدأ التنزيل، اضغط مطولاً على الزر واختر تنزيل الرابط.</p>
+          </body>
+          </html>
+          EOF
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: my-router-app-debug
-          path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
