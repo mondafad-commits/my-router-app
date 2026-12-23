@@ -3,7 +3,6 @@ package com.myrouter.app
 import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
-import android.view.View
 import android.webkit.*
 import android.widget.Toast
 
@@ -24,12 +23,12 @@ class MainActivity : Activity() {
                 javaScriptEnabled = true
                 domStorageEnabled = true
                 loadsImagesAutomatically = true
-                mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
+                mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
                 useWideViewPort = true
                 loadWithOverviewMode = true
                 builtInZoomControls = true
                 displayZoomControls = false
-                javaScriptCanOpenWindowsAutomatically = true
+                javaScriptCanOpenWindowsAutomatically = false
                 setSupportMultipleWindows(false)
                 allowFileAccess = true
             }
